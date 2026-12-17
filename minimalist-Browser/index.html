@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minimalist-Browser by Privosafe</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="100 420 1000 368">
+    <path class="ink" pathLength="1" d="M104 783L453 432Q468 418 483 432L664 605L838 432Q853 418 869 432L953 515L682 778Q667 790 653 778L483 606Q476 600 469 606L304 773Q293 783 275 783Z"/>
+    <path class="red" pathLength="1" d="M756 783L984 555Q989 550 994 555L1091 653Q1101 665 1091 677L999 767Q982 783 960 783Z"/>
+  </symbol>
+</svg>
+
+<header>
+  <a class="brand" href="#top"><svg class="mini"><use href="#mark"/></svg><span class="name">Minimalist-Browser<small>by Privosafe</small></span></a>
+  <nav>
+    <a href="#search">Search</a><a href="#inspect">Inspect</a><a href="#privacy">Privacy</a>
+    <button id="theme" type="button" aria-label="Switch light or dark theme">◐</button>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <svg class="logo" viewBox="100 420 1000 368" role="img" aria-label="Minimalist-Browser logo">
+      <path class="ink" pathLength="1" d="M104 783L453 432Q468 418 483 432L664 605L838 432Q853 418 869 432L953 515L682 778Q667 790 653 778L483 606Q476 600 469 606L304 773Q293 783 275 783Z"/>
+      <path class="red" d="M756 783L984 555Q989 550 994 555L1091 653Q1101 665 1091 677L999 767Q982 783 960 783Z"/>
+    </svg>
+    <h1>Minimalist-Browser</h1>
+    <p class="by">by Privosafe</p>
+    <p class="sub">Private. Fast. Quiet.</p>
+
+    <form id="search" autocomplete="off">
+      <div class="field">
+        <div class="ghost" aria-hidden="true"><span id="typed"></span><span id="rest"></span></div>
+        <input id="q" type="text" aria-label="Search or enter address" placeholder="Search or type a site" spellcheck="false" autocapitalize="off">
+        <button id="tab" type="button" hidden>Tab ⇥</button>
+      </div>
+      <p class="hint" id="status" aria-live="polite">Try typing “you”, then press Tab.</p>
+    </form>
+  </section>
+
+  <section class="feature reveal" id="inspect">
+    <div>
+      <h2>Inspect anything</h2>
+      <p>Right-click an element, or press <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>I</kbd>.</p>
+      <button id="pick" type="button" class="btn ghostbtn" aria-pressed="false">Inspect element</button>
+    </div>
+    <div class="window">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div id="stage">
+        <h3>Sample page</h3>
+        <p>Hover or right-click something here.</p>
+        <button type="button">A button</button>
+      </div>
+      <pre id="code">&lt;!-- select an element --&gt;</pre>
+    </div>
+  </section>
+
+  <section class="grid" id="privacy">
+    <article class="reveal"><b>01</b><h2>More privacy</h2><p>Privacy comes first, so your browsing stays your business.</p></article>
+    <article class="reveal"><b>02</b><h2>Built with Rust</h2><p>Performance work written in Rust, for a quicker, lighter feel.</p></article>
+    <article class="reveal"><b>03</b><h2>Less on screen</h2><p>A calm home page with a search bar and room to think.</p></article>
+  </section>
+
+  <section class="end reveal">
+    <h2>Browse quietly.</h2>
+    <a class="btn" id="download" href="#top">Get Minimalist-Browser</a>
+  </section>
+</main>
+
+<footer>Minimalist-Browser <small>by Privosafe</small></footer>
+<div id="menu" role="menu" hidden><button type="button" role="menuitem">Inspect element</button></div>
+<script src="script.js"></script>
+</body>
+</html>
