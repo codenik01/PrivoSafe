@@ -3,77 +3,83 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Minimalist-Browser by Privosafe</title>
+<title>Minimalist-Browser: Free, Open-Source Private Browser | Privosafe</title>
+<meta name="description" content="A free, open-source, keyboard-first desktop browser with built-in tracker blocking, containers, private tabs and tab sleeping. No telemetry, accounts or ads.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Minimalist-Browser by Privosafe">
+<meta property="og:description" content="Free, open-source browser with privacy built in.">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="logo.svg">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Minimalist-Browser","applicationCategory":"BrowserApplication","operatingSystem":"macOS, Windows, Linux","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Privosafe"},"description":"Free, open-source, keyboard-first desktop browser with built-in privacy controls."}</script>
 </head>
 <body>
+<div id="loader" aria-hidden="true"><svg viewBox="100 420 1000 368"><use href="#mark"/></svg><i></i></div>
+<div id="progress" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="mark" viewBox="100 420 1000 368">
-    <path class="ink" pathLength="1" d="M104 783L453 432Q468 418 483 432L664 605L838 432Q853 418 869 432L953 515L682 778Q667 790 653 778L483 606Q476 600 469 606L304 773Q293 783 275 783Z"/>
-    <path class="red" pathLength="1" d="M756 783L984 555Q989 550 994 555L1091 653Q1101 665 1091 677L999 767Q982 783 960 783Z"/>
-  </symbol>
+  <symbol id="mark" viewBox="100 420 1000 368"><path class="ink" d="M104 783L453 432Q468 418 483 432L664 605L838 432Q853 418 869 432L953 515L682 778Q667 790 653 778L483 606Q476 600 469 606L304 773Q293 783 275 783Z"/><path class="red" d="M756 783L984 555Q989 550 994 555L1091 653Q1101 665 1091 677L999 767Q982 783 960 783Z"/></symbol>
 </svg>
-
 <header>
-  <a class="brand" href="#top"><svg class="mini"><use href="#mark"/></svg><span class="name">Minimalist-Browser<small>by Privosafe</small></span></a>
-  <nav>
-    <a href="#search">Search</a><a href="#inspect">Inspect</a><a href="#privacy">Privacy</a>
-    <button id="theme" type="button" aria-label="Switch light or dark theme">◐</button>
-  </nav>
+  <a class="brand" href="#top"><svg class="mini"><use href="#mark"/></svg>Minimalist-Browser</a>
+  <nav aria-label="Main"><a href="#story">Story</a><a href="#speed">Speed</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a><a href="https://github.com/codenik01/minimal-browser">GitHub</a><button id="theme" type="button" aria-label="Switch light or dark theme">◐</button></nav>
 </header>
-
 <main id="top">
-  <section class="hero">
-    <svg class="logo" viewBox="100 420 1000 368" role="img" aria-label="Minimalist-Browser logo">
-      <path class="ink" pathLength="1" d="M104 783L453 432Q468 418 483 432L664 605L838 432Q853 418 869 432L953 515L682 778Q667 790 653 778L483 606Q476 600 469 606L304 773Q293 783 275 783Z"/>
-      <path class="red" d="M756 783L984 555Q989 550 994 555L1091 653Q1101 665 1091 677L999 767Q982 783 960 783Z"/>
-    </svg>
-    <h1>Minimalist-Browser</h1>
-    <p class="by">by Privosafe</p>
-    <p class="sub">Private. Fast. Quiet.</p>
+  <div id="story">
+<canvas id="sky" aria-hidden="true"></canvas>
+<section class="ch hero"><svg class="logo" viewBox="100 420 1000 368" role="img" aria-label="Minimalist-Browser logo"><path class="ink" pathLength="1" d="M104 783L453 432Q468 418 483 432L664 605L838 432Q853 418 869 432L953 515L682 778Q667 790 653 778L483 606Q476 600 469 606L304 773Q293 783 275 783Z"/><path class="red" d="M756 783L984 555Q989 550 994 555L1091 653Q1101 665 1091 677L999 767Q982 783 960 783Z"/></svg><h1>The web got loud.<br>Browse quietly.</h1><p class="sub">Minimalist-Browser by Privosafe. A free, open-source, private browser.</p><p><a class="btn" href="#download">Download free</a></p><p class="cue">Scroll to begin</p></section>
+<section class="ch"><div class="say"><h2>You open one page.</h2><p>And quietly, others arrive: ad pixels, cookies and scripts that want to follow you.</p></div></section>
+<section class="ch"><div class="say"><h2>Then the door closes.</h2><p>Known trackers from third parties are blocked, and tracking tags are stripped from links.</p></div></section>
+<section class="ch"><div class="say"><h2>A room for each part of you.</h2><p>Personal, Work, Shopping and Banking keep their own cookies and logins.</p></div></section>
+<section class="ch"><div class="say"><h2>What you’re not using can rest.</h2><p>Inactive tabs go to sleep, after 30 minutes by default.</p></div></section>
+<section class="ch"><div class="say"><h2>And it gets quiet.</h2><p>No telemetry, accounts, ads or feed. Just you and the page you came for.</p></div></section>
+</div>
 
-    <form id="search" autocomplete="off">
-      <div class="field">
-        <div class="ghost" aria-hidden="true"><span id="typed"></span><span id="rest"></span></div>
-        <input id="q" type="text" aria-label="Search or enter address" placeholder="Search or type a site" spellcheck="false" autocapitalize="off">
-        <button id="tab" type="button" hidden>Tab ⇥</button>
-      </div>
-      <p class="hint" id="status" aria-live="polite">Try typing “you”, then press Tab.</p>
-    </form>
+  <section id="speed" class="block reveal">
+    <h2>Measured on an M2 MacBook Air</h2>
+    <p class="lead">Higher is better in all three tests.</p>
+    <dl class="stats"><div><dt>48.4</dt><dd>Speedometer 3.1: higher than the published M2 results we compared for Chrome and Safari</dd></div><div><dt>7,001.25</dt><dd>MotionMark: higher than the reported Chrome result, lower than Safari</dd></div><div><dt>337.332</dt><dd>JetStream 2: not directly comparable, as benchmark versions differ</dd></div></dl>
+    <p class="note">Individual reported tests, not controlled multi-run averages. Your results may differ.</p>
   </section>
 
-  <section class="feature reveal" id="inspect">
-    <div>
-      <h2>Inspect anything</h2>
-      <p>Right-click an element, or press <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>I</kbd>.</p>
-      <button id="pick" type="button" class="btn ghostbtn" aria-pressed="false">Inspect element</button>
-    </div>
-    <div class="window">
-      <div class="bar"><i></i><i></i><i></i></div>
-      <div id="stage">
-        <h3>Sample page</h3>
-        <p>Hover or right-click something here.</p>
-        <button type="button">A button</button>
-      </div>
-      <pre id="code">&lt;!-- select an element --&gt;</pre>
-    </div>
+  <section id="privacy" class="block reveal">
+    <h2>Privacy you can see</h2>
+    <p class="lead">Protection runs on your computer, and a dashboard shows what was blocked.</p>
+    <ul class="shield"><li>Third-party tracker and cookie blocking</li><li>Tracking parameters removed from links</li><li>HTTPS-first browsing</li><li>Phishing and risky download warnings</li><li>Camera, mic and location always ask</li><li>Fingerprinting reduction</li><li>Encrypted DNS and proxy settings</li><li>Global Privacy Control and Do Not Track</li></ul>
+    <p class="note">This reduces tracking; it does not make you anonymous. Sites and networks can still see your IP address, and local data is not encrypted.</p>
   </section>
 
-  <section class="grid" id="privacy">
-    <article class="reveal"><b>01</b><h2>More privacy</h2><p>Privacy comes first, so your browsing stays your business.</p></article>
-    <article class="reveal"><b>02</b><h2>Built with Rust</h2><p>Performance work written in Rust, for a quicker, lighter feel.</p></article>
-    <article class="reveal"><b>03</b><h2>Less on screen</h2><p>A calm home page with a search bar and room to think.</p></article>
+  <section id="more" class="block reveal">
+    <h2>The details</h2>
+    <details><summary>Tabs, bookmarks and downloads</summary><p>Pin, duplicate, mute, reorder and reopen tabs. Bookmarks have folders and HTML import and export. Downloads can be paused and resumed. A command bar searches your tabs, bookmarks and history.</p></details>
+    <details><summary>Tiling-inspired layout</summary><p>Influenced by window managers such as Hyprland, it gives you another way to organise several sites while comparing or researching.</p></details>
+    <details><summary>Privacy dashboard</summary><p>See blocked trackers and cookie exchanges, removed parameters, HTTPS upgrades, refused permissions and stopped dangerous domains. This activity log stays in memory.</p></details>
+    <details><summary>Cleaner links</summary><p>Recognised tracking parameters such as utm_*, fbclid and gclid are removed from supported URLs.</p></details>
+    <details><summary>Fingerprinting reduction</summary><p>Selected signals are normalised or altered: CPU cores, memory, language, screen size, Canvas and WebGL. It is not complete protection.</p></details>
+    <details><summary>Network privacy</summary><p>Cross-site Referer is trimmed, WebRTC local IP exposure is restricted, and certificate errors cannot be bypassed.</p></details>
+    <details><summary>Site permissions</summary><p>Decide per site for camera, microphone, location, notifications and clipboard reading. Add your own blocked domains too.</p></details>
+    <details><summary>Search and new tab page</summary><p>Choose or add a search engine. The new tab page has a search field, site shortcuts and a clock.</p></details>
+    <details><summary>Everyday tools</summary><p>History search, find in page, zoom, fullscreen, print and save page, and clear data on exit.</p></details>
+    <details><summary>Under the hood</summary><p>Chromium renders pages, Electron provides the desktop app, and a Rust module handles request checks, URL cleaning and suggestions.</p></details>
+    <details><summary>Who it is for</summary><p>People who research, study, develop, shop or juggle several accounts and want more control over their browsing.</p></details>
   </section>
 
-  <section class="end reveal">
-    <h2>Browse quietly.</h2>
-    <a class="btn" id="download" href="https://github.com/codenik01/minimal-browser/releases/download/minimal-browser/Minimalist-Browser-1.0.0-arm64.dmg">Get Minimalist-Browser</a>
+  <section class="block reveal" id="faq">
+    <h2>Questions</h2>
+    <details><summary>Is Minimalist-Browser free?</summary><p>Yes. It is free to use and open source.</p></details>
+    <details><summary>Which systems does it run on?</summary><p>It is tested on Linux x64 and has been benchmarked on an M2 MacBook Air. Windows builds are not yet tested, and installers are unsigned.</p></details>
+    <details><summary>Does it support extensions or sync?</summary><p>No. There are no extensions, sync, built-in password manager or automatic updates.</p></details>
+    <details><summary>Is private browsing a VPN?</summary><p>No. Private tabs limit what is stored on your computer only.</p></details>
+  </section>
+
+  <section class="end reveal" id="download">
+    <h2>Your turn for some quiet.</h2>
+    <form id="search" autocomplete="off"><div class="field"><div class="ghost" aria-hidden="true"><span id="typed"></span><span id="rest"></span></div><input id="q" type="text" aria-label="Search or enter address" placeholder="Search or type a site" spellcheck="false" autocapitalize="off"><button id="tab" type="button" hidden>Tab ⇥</button></div><p class="hint" id="status" aria-live="polite">Try typing “you”, then press Tab.</p></form>
+    <a class="btn" href="https://github.com/codenik01/minimal-browser/releases/download/minimal-browser/Minimalist-Browser-1.0.0-arm64.dmg">Download for Mac (Apple Silicon)</a>
+    <p><a href="https://github.com/codenik01/minimal-browser/releases">All releases</a> and <a href="https://github.com/codenik01/minimal-browser">source code</a></p>
   </section>
 </main>
-
-<footer>Minimalist-Browser <small>by Privosafe</small></footer>
-<div id="menu" role="menu" hidden><button type="button" role="menuitem">Inspect element</button></div>
+<footer>Minimalist-Browser by Privosafe</footer>
 <script src="script.js"></script>
 </body>
 </html>
